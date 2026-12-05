@@ -35,6 +35,10 @@ class AircraftState(BaseModel, table=True):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     vertical_rate: Optional[float] = None
+    last_seen_at: Optional[datetime] = Field(
+        default=datetime.now(),
+        sa_column=Column(DateTime(timezone=True), nullable=True),
+    )
 
     model_config = ConfigDict(
         alias_generator=to_camel,

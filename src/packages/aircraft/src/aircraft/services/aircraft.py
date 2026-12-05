@@ -46,6 +46,8 @@ def _snapshot_updates(telemetry: AircraftTelemetry) -> dict[str, Any]:
     if wrote_velocity:
         updates["velocity_updated_at"] = now
 
+    updates["last_seen_at"] = now
+
     return updates
 
 

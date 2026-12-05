@@ -29,4 +29,4 @@ async def push_aircraft_state_snapshot(
     aircraft_service: AircraftService = Depends(get_aircraft_service),
 ) -> None:
     snapshot = await aircraft_service.push_state_snapshot(message)
-    await broker.publish(snapshot.model_dump_json(), Topic.AIRCRAFT_STATE_SNAPSHOT)
+    await broker.publish(snapshot.model_dump(mode="json"), Topic.AIRCRAFT_STATE_SNAPSHOT)
