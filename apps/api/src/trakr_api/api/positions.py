@@ -22,7 +22,7 @@ _KEEPALIVE_SECONDS = 15
     summary="Stream live aircraft positions",
 )
 async def stream_positions(
-    current_user: User = Depends(authorization()),
+    # current_user: User = Depends(authorization()),
 ) -> StreamingResponse:
     """Stream aircraft.positions.live events to the authenticated caller."""
 

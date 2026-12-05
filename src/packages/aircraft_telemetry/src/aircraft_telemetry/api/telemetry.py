@@ -15,7 +15,7 @@ from identity.models.user import User
 from trakr_core.exceptions import ERROR_RESPONSES
 from trakr_core.schemas.responses import ListResponse
 
-router = APIRouter(prefix="/aircraft-telemetry", tags=["Aircraft telemetry"])
+router = APIRouter(prefix="/aircraft-telemetry", tags=["AircraftTelemetry"])
 
 
 def get_telemetry_service() -> AircraftTelemetryService:
