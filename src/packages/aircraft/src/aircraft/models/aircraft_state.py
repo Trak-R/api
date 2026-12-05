@@ -13,7 +13,7 @@ from trakr_core.models.base import BaseModel
 
 
 class AircraftState(BaseModel, table=True):
-    """Current position and velocity for an aircraft."""
+    """Stores a state snapshot for an aircraft."""
 
     __tablename__ = "aircraft_state"
 
