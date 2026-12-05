@@ -16,7 +16,7 @@ class Aircraft(BaseModel, table=True):
 
     __tablename__ = "aircraft"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int = Field(default=None, primary_key=True)
     address: str = Field(unique=True, index=True, max_length=6)
     callsign: Optional[str] = Field(default=None, max_length=8)
     last_seen_at: Optional[datetime] = Field(

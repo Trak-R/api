@@ -1,6 +1,7 @@
 """Document service for business logic."""
 
 from pathlib import Path
+from typing import Any
 
 from fastapi import UploadFile
 from querymate import PaginatedResponse, Querymate
@@ -76,7 +77,7 @@ class DocumentService(BaseService[Document]):
     async def list(
         self,
         query: Querymate,
-    ) -> PaginatedResponse[DocumentResponse]:
+    ) -> PaginatedResponse[dict[str, Any]]:
         """List documents with pagination.
 
         Args:
@@ -85,28 +86,20 @@ class DocumentService(BaseService[Document]):
         Returns:
             Paginated response with document instances
         """
-        results: PaginatedResponse[Document] = await self.repository.query_paginated(
-            query
-        )
+        results = await self.repository.query_paginated(query)
 
-        # Add download URLs to each document
-        items = []
         for doc in results.items:
-            # Generate presigned download URL
+            s3_key = doc.get("s3_key")
+            if not isinstance(s3_key, str):
+                continue
             try:
-                download_url = await self.s3_repo.generate_presigned_url(
-                    doc.s3_key,
+                doc["download_url"] = await self.s3_repo.generate_presigned_url(
+                    s3_key,
                     operation="get_object",
                 )
-                doc.download_url = download_url
             except Exception:
-                # If URL generation fails, continue without it
                 pass
 
-            items.append(doc)
-
-        # Update results with modified items
-        results.items = items
         return results
 
     async def get_download_url(self, document_id: int) -> str:

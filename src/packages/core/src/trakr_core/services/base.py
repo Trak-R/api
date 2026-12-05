@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Any, Generic, List, Optional, Type, TypeVar
+from typing import Any, Generic, Optional, Type, TypeVar
 
-from querymate import Querymate
+from querymate import PaginatedResponse, Querymate
 from sqlmodel import SQLModel
 
 from trakr_core.auth.context import get_current_user_from_context, require_current_user
@@ -58,7 +58,7 @@ class BaseService(Generic[ModelType]):
         Returns:
             Created model instance
         """
-        return await self.repository.create(obj_in)
+        return await self.repository.create(obj_in.model_dump())
 
     async def update(
         self,
@@ -111,7 +111,7 @@ class BaseService(Generic[ModelType]):
     async def query(
         self,
         query: Querymate,
-    ) -> list[ModelType]:
+    ) -> list[dict[str, Any]]:
         """Query records using QueryMate.
 
         Args:
@@ -125,7 +125,7 @@ class BaseService(Generic[ModelType]):
     async def list(
         self,
         query: Querymate,
-    ) -> Any:
+    ) -> PaginatedResponse[dict[str, Any]]:
         """Query records with pagination using QueryMate.
 
         Args:
@@ -139,7 +139,7 @@ class BaseService(Generic[ModelType]):
     async def query_raw(
         self,
         query: Querymate,
-    ) -> List[ModelType]:
+    ) -> list[ModelType]:
         """Query records using QueryMate, returning raw model instances.
 
         Args:

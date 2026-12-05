@@ -1,8 +1,11 @@
 """Aircraft API routes."""
 
-from fastapi import APIRouter, Depends, status
-from querymate import Querymate
+from typing import Any
 
+from fastapi import APIRouter, Depends, status
+from querymate import PaginatedResponse, Querymate
+
+from aircraft.api.aircraft_state import router as state_router
 from aircraft.models.aircraft import Aircraft
 from aircraft.schemas.aircraft import AircraftCreate, AircraftResponse, AircraftUpdate
 from aircraft.services.aircraft import AircraftService
@@ -12,6 +15,7 @@ from trakr_core.exceptions import ERROR_RESPONSES
 from trakr_core.schemas.responses import ListResponse
 
 router = APIRouter(prefix="/aircraft", tags=["Aircraft"])
+router.include_router(state_router)
 
 
 def get_aircraft_service() -> AircraftService:
@@ -28,7 +32,7 @@ async def list_aircraft(
     query: Querymate = Depends(Querymate.fastapi_dependency),
     service: AircraftService = Depends(get_aircraft_service),
     current_user: User = Depends(authorization()),
-) -> ListResponse[AircraftResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     return await service.list(query)
 
 

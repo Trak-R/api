@@ -7,8 +7,10 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from trakr_api.api.jobs import router as jobs_router
+import trakr_api.subscribers  # noqa: F401
+from trakr_api.api.positions import router as positions_router
 from identity.api.auth import router as auth_router
+from streaming.configuration import broker
 from trakr_core.config import get_settings
 from trakr_core.database import close_db
 from documents.api import router as documents_router
@@ -29,7 +31,7 @@ api_router.include_router(users_router)
 api_router.include_router(documents_router)
 api_router.include_router(aircraft_router)
 api_router.include_router(aircraft_telemetry_router)
-api_router.include_router(jobs_router)
+api_router.include_router(positions_router)
 
 settings = get_settings()
 
@@ -40,10 +42,14 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
-    # Startup
-    yield
-    # Shutdown
-    await close_db()
+    try:
+        await broker.start()
+        try:
+            yield
+        finally:
+            await broker.stop()
+    finally:
+        await close_db()
 
 
 app = FastAPI(

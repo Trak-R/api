@@ -27,9 +27,10 @@ from identity.services.role import RoleService
 class UserService(BaseService[User]):
     """Service for user-related business logic."""
 
-    def __init__(self):
+    def __init__(self, role_service: RoleService | None = None):
         """Initialize user service."""
         super().__init__(User)
+        self.role_service = role_service or RoleService()
 
     async def get_user_profile(self, user_id: int) -> UserResponse:
         """Get user profile.
@@ -45,7 +46,7 @@ class UserService(BaseService[User]):
         )
         if len(user) == 0:
             raise NotFoundError("User not found")
-        return user[0]
+        return UserResponse.model_validate(user[0])
 
     async def login_user(self, user_data: UserLogin) -> Token:
         """Authenticate user and return JWT token.
@@ -112,8 +113,7 @@ class UserService(BaseService[User]):
 
         hashed_password = get_password_hash(user_data.password)
 
-        role_service = RoleService()
-        default_role = await role_service.get_by_name(RoleType.USER.value)
+        default_role = await self.role_service.get_by_name(RoleType.USER.value)
         if not default_role:
             raise ValidationError(
                 "Default user role not found. Please ensure roles are initialized."

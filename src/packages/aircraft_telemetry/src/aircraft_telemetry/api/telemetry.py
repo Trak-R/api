@@ -1,7 +1,9 @@
 """Aircraft telemetry API routes."""
 
-from fastapi import APIRouter, Depends, status
-from querymate import Querymate
+from typing import Any, Optional
+
+from fastapi import APIRouter, Depends, status, Query
+from querymate import PaginatedResponse, Querymate
 
 from aircraft_telemetry.models.aircraft_telemetry import AircraftTelemetry
 from aircraft_telemetry.schemas.aircraft_telemetry import (
@@ -15,7 +17,7 @@ from identity.models.user import User
 from trakr_core.exceptions import ERROR_RESPONSES
 from trakr_core.schemas.responses import ListResponse
 
-router = APIRouter(prefix="/aircraft-telemetry", tags=["Aircraft telemetry"])
+router = APIRouter(prefix="/aircraft-telemetry", tags=["AircraftTelemetry"])
 
 
 def get_telemetry_service() -> AircraftTelemetryService:
@@ -30,9 +32,10 @@ def get_telemetry_service() -> AircraftTelemetryService:
 )
 async def list_telemetry(
     query: Querymate = Depends(Querymate.fastapi_dependency),
+    q: Optional[str] = Query(None),
     service: AircraftTelemetryService = Depends(get_telemetry_service),
     current_user: User = Depends(authorization()),
-) -> ListResponse[AircraftTelemetryResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     return await service.list(query)
 
 

@@ -13,6 +13,7 @@ dependencies = [
     "trakr-alerts",
     "trakr-aircraft",
     "trakr-aircraft-telemetry",
+    "trakr-streaming",
     "uvicorn>=0.40.0,<0.41.0",
     "alembic>=1.18.1,<2.0.0",
     "psycopg2-binary>=2.9.10,<3.0.0",
@@ -25,6 +26,7 @@ trakr-documents = { workspace = true }
 trakr-alerts = { workspace = true }
 trakr-aircraft = { workspace = true }
 trakr-aircraft-telemetry = { workspace = true }
+trakr-streaming = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

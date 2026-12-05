@@ -1,0 +1,26 @@
+[project]
+name = "trakr-stream-processing"
+version = "0.1.0"
+description = "Trakr stream processing"
+requires-python = ">=3.12"
+dependencies = [
+    "aiokafka[snappy]>=0.14.0",
+    "faststream[cli,kafka]>=0.7.8",
+    "trakr-aircraft-telemetry",
+    "trakr-aircraft",
+    "trakr-core",
+    "trakr-streaming",
+]
+
+[project.scripts]
+trakr-stream-processing = "trakr_stream_processing.main:main"
+
+[tool.uv.sources]
+trakr-core = { workspace = true }
+trakr-aircraft = { workspace = true }
+trakr-aircraft-telemetry = { workspace = true }
+trakr-streaming = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

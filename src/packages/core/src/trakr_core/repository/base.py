@@ -2,6 +2,7 @@
 
 from typing import Generic, TypeVar, Optional, Type, Any
 
+from querymate import PaginatedResponse, Querymate
 from sqlalchemy import select, text
 from sqlmodel import SQLModel
 
@@ -78,15 +79,17 @@ class BaseRepository(Generic[ModelType]):
             await session.refresh(db_obj)
             return db_obj
 
-    async def query(self, query):
+    async def query(self, query: Querymate) -> list[dict[str, Any]]:
         async with AsyncSessionLocal() as session:
             return await query.run_async(session, self.model)
 
-    async def query_paginated(self, query):
+    async def query_paginated(
+        self, query: Querymate
+    ) -> PaginatedResponse[dict[str, Any]]:
         async with AsyncSessionLocal() as session:
             return await query.run_async_paginated(session, self.model)
 
-    async def query_raw(self, query):
+    async def query_raw(self, query: Querymate) -> list[ModelType]:
         async with AsyncSessionLocal() as session:
             return await query.run_raw_async(session, self.model)
 

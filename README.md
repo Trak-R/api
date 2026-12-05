@@ -10,11 +10,11 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
 ├── uv.lock
 ├── apps/
 │   ├── api/                    # FastAPI application (trakr-api)
-│   ├── persistence-worker/     # Placeholder worker
-│   └── anomaly-detector/       # Placeholder worker
+│   └── stream-processing/      # FastStream Kafka worker
 └── src/
     └── packages/
         ├── core/               # src/trakr_core
+        ├── streaming/          # src/streaming
         ├── identity/           # src/identity
         ├── documents/          # src/documents
         ├── alerts/             # src/alerts
@@ -24,7 +24,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
         └── anomalies/          # src/anomalies
 ```
 
-`core` holds shared code: configuration, database, logging, Celery, security helpers, and base models, repositories, schemas, and services. Each domain package uses a src layout (`src/packages/aircraft/src/aircraft`) with `api`, `models`, `repository`, `schemas`, `services`, `tasks`, and `tests`. `trakr-api` depends on the domain packages and mounts their routers.
+`core` holds shared code: configuration, database, logging, Celery, security helpers, and base models, repositories, schemas, and services. `streaming` holds the shared Kafka broker and topic names used by the API and stream processing. Each domain package uses a src layout (`src/packages/aircraft/src/aircraft`) with `api`, `models`, `repository`, `schemas`, `services`, `tasks`, and `tests`. `trakr-api` depends on the domain packages and mounts their routers.
 
 ## Requirements
 
@@ -32,6 +32,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - PostgreSQL >= 12
 - Redis >= 7 (Celery broker)
+- Kafka (API live positions and stream processing). `docker compose up -d` starts a single broker.
 
 ## Setup
 
@@ -56,6 +57,7 @@ DB_PASSWORD=postgres
 DB_NAME=vibeify
 
 REDIS_URL=redis://localhost:6379/0
+KAFKA_BOOTSTRAP_SERVERS=localhost:9092
 ```
 
 Create the database if it does not exist:
@@ -72,7 +74,7 @@ uv run alembic -c apps/api/alembic.ini upgrade head
 
 ## Run
 
-API (http://localhost:8000, docs at http://localhost:8000/docs):
+API (http://localhost:8000, docs at http://localhost:8000/docs). Authenticated clients can subscribe to live aircraft positions at `GET /api/v1/aircraft-positions/stream` (`text/event-stream`). The API consumes `aircraft.positions.live` from Kafka, so Compose (or another broker at `KAFKA_BOOTSTRAP_SERVERS`) must be up.
 
 ```bash
 uv run uvicorn trakr_api.main:app --reload
@@ -85,11 +87,11 @@ uv run celery -A trakr_api.celery worker --loglevel=info
 uv run celery -A trakr_api.celery beat --loglevel=info
 ```
 
-Placeholder workers:
+Stream processing (FastStream). Compose must be up so Kafka is reachable. It consumes `adsb.basestation` and publishes `aircraft.positions.live`.
 
 ```bash
-uv run trakr-persistence-worker
-uv run trakr-anomaly-detector
+uv run trakr-stream-processing
+uv run faststream run trakr_stream_processing.app:app --reload
 ```
 
 ### Docker Compose
@@ -100,7 +102,7 @@ Build context is the repository root so the image can install `trakr-core` with 
 docker compose up -d
 ```
 
-Postgres, Redis, and MinIO data volumes are unchanged from the previous Compose file.
+Postgres, Redis, and MinIO data volumes are unchanged from the previous Compose file. Compose also starts Kafka for stream processing.
 
 ## Development
 
