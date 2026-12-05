@@ -15,6 +15,10 @@ RUN apt-get update && apt-get install -y \
     ca-certificates \
     gcc \
     postgresql-client \
+    libssl3t64 \
+    libzstd1 \
+    openssl \
+    openssl-provider-legacy \
     && rm -rf /var/lib/apt/lists/*
 
 # Manifests first so dependency installs stay cached when only source changes.
