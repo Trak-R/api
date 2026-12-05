@@ -6,7 +6,7 @@ from typing import Optional
 from pydantic import ConfigDict
 from pydantic.alias_generators import to_camel
 from sqlalchemy import Column, DateTime
-from sqlmodel import Field, Relationship
+from sqlmodel import Field, Relationship, func
 
 from aircraft.models.aircraft import Aircraft
 from trakr_core.models.base import BaseModel
@@ -36,8 +36,12 @@ class AircraftState(BaseModel, table=True):
     longitude: Optional[float] = None
     vertical_rate: Optional[float] = None
     last_seen_at: Optional[datetime] = Field(
-        default=datetime.now(),
-        sa_column=Column(DateTime(timezone=True), nullable=True),
+        default=None,
+        sa_column=Column(
+            DateTime(timezone=True),
+            server_default=func.now(),
+            nullable=False,
+        ),
     )
 
     model_config = ConfigDict(

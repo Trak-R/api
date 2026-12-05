@@ -35,13 +35,13 @@ COPY src/packages/aircraft_telemetry/pyproject.toml src/packages/aircraft_teleme
 COPY src/packages/weather/pyproject.toml src/packages/weather/pyproject.toml
 COPY src/packages/anomalies/pyproject.toml src/packages/anomalies/pyproject.toml
 
-RUN uv sync --frozen --package trakr-api --no-dev --no-install-project --no-install-workspace
+RUN uv sync --frozen --no-build --package trakr-api --no-dev --no-install-project --no-install-workspace
 
 COPY apps/api apps/api
 COPY apps/stream-processing apps/stream-processing
 COPY src/packages src/packages
 
-RUN uv sync --frozen --no-dev --package trakr-api --package trakr-stream-processing
+RUN uv sync --frozen --no-build --no-dev --package trakr-api --package trakr-stream-processing
 
 EXPOSE 8000
 
