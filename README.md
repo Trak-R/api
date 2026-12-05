@@ -10,8 +10,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
 ├── uv.lock
 ├── apps/
 │   ├── api/                    # FastAPI application (trakr-api)
-│   ├── persistence-worker/     # FastStream Kafka worker
-│   └── anomaly-detector/       # Placeholder worker
+│   └── persistence-worker/     # FastStream Kafka worker
 └── src/
     └── packages/
         ├── core/               # src/trakr_core
@@ -93,12 +92,6 @@ Persistence worker (FastStream). Compose must be up so Kafka is reachable. The w
 ```bash
 uv run trakr-persistence-worker
 uv run faststream run trakr_persistence_worker.app:app --reload
-```
-
-Anomaly detector:
-
-```bash
-uv run trakr-anomaly-detector
 ```
 
 ### Docker Compose

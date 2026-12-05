@@ -9,7 +9,6 @@ members = [
     "trakr-aircraft-telemetry",
     "trakr-alerts",
     "trakr-anomalies",
-    "trakr-anomaly-detector",
     "trakr-api",
     "trakr-core",
     "trakr-documents",
@@ -2696,17 +2695,6 @@ requires-dist = [{ name = "trakr-core", editable = "src/packages/core" }]
 name = "trakr-anomalies"
 version = "0.1.0"
 source = { editable = "src/packages/anomalies" }
-dependencies = [
-    { name = "trakr-core" },
-]
-
-[package.metadata]
-requires-dist = [{ name = "trakr-core", editable = "src/packages/core" }]
-
-[[package]]
-name = "trakr-anomaly-detector"
-version = "0.1.0"
-source = { editable = "apps/anomaly-detector" }
 dependencies = [
     { name = "trakr-core" },
 ]

@@ -21,7 +21,6 @@ RUN apt-get update && apt-get install -y \
 COPY pyproject.toml uv.lock ./
 COPY apps/api/pyproject.toml apps/api/pyproject.toml
 COPY apps/persistence-worker/pyproject.toml apps/persistence-worker/pyproject.toml
-COPY apps/anomaly-detector/pyproject.toml apps/anomaly-detector/pyproject.toml
 COPY src/packages/core/pyproject.toml src/packages/core/pyproject.toml
 COPY src/packages/streaming/pyproject.toml src/packages/streaming/pyproject.toml
 COPY src/packages/identity/pyproject.toml src/packages/identity/pyproject.toml

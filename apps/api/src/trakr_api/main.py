@@ -8,7 +8,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 import trakr_api.subscribers  # noqa: F401
-from trakr_api.api.jobs import router as jobs_router
 from trakr_api.api.positions import router as positions_router
 from identity.api.auth import router as auth_router
 from streaming.configuration import broker
@@ -32,7 +31,6 @@ api_router.include_router(users_router)
 api_router.include_router(documents_router)
 api_router.include_router(aircraft_router)
 api_router.include_router(aircraft_telemetry_router)
-api_router.include_router(jobs_router)
 api_router.include_router(positions_router)
 
 settings = get_settings()
