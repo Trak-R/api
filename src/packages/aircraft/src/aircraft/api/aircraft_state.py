@@ -1,7 +1,9 @@
 """Aircraft state API routes."""
 
+from typing import Any
+
 from fastapi import APIRouter, Depends, status
-from querymate import Querymate
+from querymate import PaginatedResponse, Querymate
 
 from aircraft.models.aircraft_state import AircraftState
 from aircraft.schemas.aircraft_state import (
@@ -32,7 +34,7 @@ async def list_aircraft_state(
     query: Querymate = Depends(Querymate.fastapi_dependency),
     service: AircraftStateService = Depends(get_aircraft_state_service),
     current_user: User = Depends(authorization()),
-) -> ListResponse[AircraftStateResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     return await service.list(query)
 
 

@@ -1,8 +1,9 @@
 """Document API routes."""
 
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Query, UploadFile, status
+from querymate import PaginatedResponse
 from querymate.core.querymate import Querymate
 
 from identity.dependencies import authorization
@@ -78,7 +79,7 @@ async def list_all(
     q: Optional[str] = Query(None),
     service: DocumentService = Depends(get_document_service),
     current_user=Depends(authorization()),
-) -> ListResponse[DocumentResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     """List documents with pagination metadata.
 
     Query parameters (via QueryMate):

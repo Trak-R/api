@@ -17,7 +17,7 @@ class AircraftState(BaseModel, table=True):
 
     __tablename__ = "aircraft_state"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int = Field(default=None, primary_key=True)
     aircraft_id: int = Field(foreign_key="aircraft.id", index=True)
     aircraft: Optional[Aircraft] = Relationship()
     position_updated_at: Optional[datetime] = Field(

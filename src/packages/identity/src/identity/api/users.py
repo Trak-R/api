@@ -1,9 +1,9 @@
 """User API routes."""
 
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, Query, status
-from querymate import Querymate
+from querymate import PaginatedResponse, Querymate
 
 from identity.dependencies import authorization
 from trakr_core.exceptions import ERROR_RESPONSES
@@ -33,7 +33,7 @@ async def list_all(
     q: Optional[str] = Query(None),
     service: UserService = Depends(get_user_service),
     current_user: User = Depends(authorization(RoleType.ADMIN)),
-) -> ListResponse[UserResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     """List users with pagination metadata.
 
     Requires authentication (any authenticated user can access).

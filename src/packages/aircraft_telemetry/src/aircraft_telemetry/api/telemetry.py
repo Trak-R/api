@@ -1,8 +1,8 @@
 """Aircraft telemetry API routes."""
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, status, Query
-from querymate import Querymate
+from querymate import PaginatedResponse, Querymate
 
 from aircraft_telemetry.models.aircraft_telemetry import AircraftTelemetry
 from aircraft_telemetry.schemas.aircraft_telemetry import (
@@ -34,7 +34,7 @@ async def list_telemetry(
     q: Optional[str] = Query(None),
     service: AircraftTelemetryService = Depends(get_telemetry_service),
     current_user: User = Depends(authorization()),
-) -> ListResponse[AircraftTelemetryResponse]:
+) -> PaginatedResponse[dict[str, Any]]:
     return await service.list(query)
 
 

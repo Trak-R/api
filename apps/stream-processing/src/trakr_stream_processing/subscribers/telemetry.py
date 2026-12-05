@@ -21,7 +21,7 @@ async def ingest_telemetry(
     service: AircraftTelemetryService = Depends(get_telemetry_service),
 ) -> None:
     new_model = await service.create(message)
-    await broker.publish(new_model.model_dump_json(), Topic.AIRCRAFT_TELEMETRY_PERSISTED)
+    await broker.publish(new_model.model_dump(mode="json"), Topic.AIRCRAFT_TELEMETRY_PERSISTED)
 
 @broker.subscriber(Topic.AIRCRAFT_TELEMETRY_PERSISTED, group_id=CONSUMER_GROUP_ID)
 async def push_aircraft_state_snapshot(
