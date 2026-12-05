@@ -19,6 +19,7 @@ from documents.models.document import Document  # noqa: F401
 from identity.models.role import Role  # noqa: F401
 from identity.models.user import User  # noqa: F401
 from aircraft.models.aircraft import Aircraft  # noqa: F401
+from aircraft.models.aircraft_state import AircraftState  # noqa: F401
 from aircraft_telemetry.models.aircraft_telemetry import AircraftTelemetry  # noqa: F401
 
 # this is the Alembic Config object, which provides
