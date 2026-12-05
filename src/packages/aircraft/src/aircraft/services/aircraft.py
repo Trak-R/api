@@ -1,4 +1,6 @@
 """Aircraft service."""
+import datetime
+from turtle import pos
 from querymate.core.querymate import Querymate
 from sqlalchemy.exc import IntegrityError
 
@@ -32,10 +34,10 @@ class AircraftService(BaseService[Aircraft]):
         else:
             aircraft = aircraft_find[0]
 
-        state_snapshots = self.state_service.list(
+        state_snapshots = await self.state_service.list(
             Querymate(
                 filter={"aircraft_id": aircraft.id},
-                order_by={"timestamp": "desc"},
+                sort=["-position_updated_at"],
                 limit=1
             )
         )
@@ -43,14 +45,10 @@ class AircraftService(BaseService[Aircraft]):
             state_snapshot = await self.state_service.create(
                 AircraftState(
                     aircraft_id=aircraft.id,
-                    timestamp=telemetry.timestamp,
+                    position_updated_at=datetime.datetime.now(),
                     latitude=telemetry.latitude,
                     longitude=telemetry.longitude,
                     altitude=telemetry.altitude,
-                    heading=telemetry.heading,
-                    speed=telemetry.speed,
-                    vertical_speed=telemetry.vertical_speed,
-                    state=telemetry.state
                 )
             )
         else:
@@ -58,14 +56,9 @@ class AircraftService(BaseService[Aircraft]):
                 state_snapshots[0].id,
                 AircraftState(
                     aircraft_id=aircraft.id,
-                    timestamp=telemetry.timestamp,
                     latitude=telemetry.latitude,
                     longitude=telemetry.longitude,
                     altitude=telemetry.altitude,
-                    heading=telemetry.heading,
-                    speed=telemetry.speed,
-                    vertical_speed=telemetry.vertical_speed,
-                    state=telemetry.state
                 )
             )
         

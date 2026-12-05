@@ -46,7 +46,7 @@ class UserService(BaseService[User]):
         )
         if len(user) == 0:
             raise NotFoundError("User not found")
-        return user[0]
+        return UserResponse.model_validate(user[0])
 
     async def login_user(self, user_data: UserLogin) -> Token:
         """Authenticate user and return JWT token.
