@@ -12,4 +12,4 @@ CONSUMER_GROUP_ID = f"trakr-api-{uuid.uuid4()}"
 
 @broker.subscriber(Topic.AIRCRAFT_POSITIONS_LIVE, group_id=CONSUMER_GROUP_ID)
 async def on_aircraft_position(position: AircraftPosition) -> None:
-    await broadcaster.broadcast("position", position.model_dump())
+    await broadcaster.broadcast("aircraft.position", position.model_dump())

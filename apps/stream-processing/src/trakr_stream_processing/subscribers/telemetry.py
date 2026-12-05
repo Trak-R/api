@@ -17,9 +17,10 @@ async def ingest_telemetry(
     service: AircraftTelemetryService = Depends(get_telemetry_service),
 ) -> None:
     new_model = await service.create(message)
-    pos = AircraftPosition(
-        callsign=str(new_model.address),
-        lat=124.4,
-        lon=120.2,
-    )
-    await broker.publish(pos, Topic.AIRCRAFT_POSITIONS_LIVE)
+    if message.latitude is not None and message.longitude is not None:
+        pos = AircraftPosition(
+            callsign=str(new_model.address),
+            lat=message.latitude,
+            lon=message.longitude,
+        )
+        await broker.publish(pos, Topic.AIRCRAFT_POSITIONS_LIVE)
