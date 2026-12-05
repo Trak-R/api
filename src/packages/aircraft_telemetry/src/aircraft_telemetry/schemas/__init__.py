@@ -6,10 +6,14 @@ from aircraft_telemetry.schemas.aircraft_telemetry import (
     AircraftTelemetryResponse,
     AircraftTelemetryUpdate,
 )
+from aircraft_telemetry.schemas.aircraft_position import (
+    AircraftPosition
+)
 
 __all__ = [
     "AircraftTelemetryBase",
     "AircraftTelemetryCreate",
     "AircraftTelemetryResponse",
     "AircraftTelemetryUpdate",
+    "AircraftPosition",
 ]
