@@ -58,7 +58,7 @@ class BaseService(Generic[ModelType]):
         Returns:
             Created model instance
         """
-        return await self.repository.create(obj_in)
+        return await self.repository.create(obj_in.model_dump())
 
     async def update(
         self,

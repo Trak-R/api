@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Trakr persistence worker"
 requires-python = ">=3.12"
 dependencies = [
+    "aiokafka[snappy]>=0.14.0",
     "faststream[cli,kafka]>=0.7.8",
     "trakr-aircraft-telemetry",
     "trakr-core",
