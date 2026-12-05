@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from trakr_api.api.jobs import router as jobs_router
 from identity.api.auth import router as auth_router
 from trakr_core.config import get_settings
-from trakr_core.database import close_db, init_db
+from trakr_core.database import close_db
 from documents.api import router as documents_router
 from aircraft.api import router as aircraft_router
 from aircraft_telemetry.api import router as aircraft_telemetry_router
@@ -41,7 +41,6 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
     # Startup
-    await init_db()
     yield
     # Shutdown
     await close_db()
