@@ -23,6 +23,7 @@ COPY apps/api/pyproject.toml apps/api/pyproject.toml
 COPY apps/persistence-worker/pyproject.toml apps/persistence-worker/pyproject.toml
 COPY apps/anomaly-detector/pyproject.toml apps/anomaly-detector/pyproject.toml
 COPY src/packages/core/pyproject.toml src/packages/core/pyproject.toml
+COPY src/packages/streaming/pyproject.toml src/packages/streaming/pyproject.toml
 COPY src/packages/identity/pyproject.toml src/packages/identity/pyproject.toml
 COPY src/packages/documents/pyproject.toml src/packages/documents/pyproject.toml
 COPY src/packages/alerts/pyproject.toml src/packages/alerts/pyproject.toml
@@ -34,9 +35,10 @@ COPY src/packages/anomalies/pyproject.toml src/packages/anomalies/pyproject.toml
 RUN uv sync --frozen --package trakr-api --no-dev --no-install-project --no-install-workspace
 
 COPY apps/api apps/api
+COPY apps/persistence-worker apps/persistence-worker
 COPY src/packages src/packages
 
-RUN uv sync --frozen --package trakr-api --no-dev
+RUN uv sync --frozen --no-dev --package trakr-api --package trakr-persistence-worker
 
 EXPOSE 8000
 

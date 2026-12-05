@@ -1,4 +1,4 @@
-"""Kafka topic names the persistence worker publishes to and subscribes from."""
+"""Kafka topic names shared by Trakr services."""
 
 from enum import StrEnum
 

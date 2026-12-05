@@ -113,6 +113,9 @@ services:
       
       # Redis/Celery Settings
       REDIS_URL: redis://redis:6379/0
+
+      # Kafka (internal listener advertised to other containers)
+      KAFKA_BOOTSTRAP_SERVERS: kafka:19092
       
       # S3/MinIO Settings
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-minioadmin}
@@ -131,6 +134,8 @@ services:
       redis:
         condition: service_healthy
       minio:
+        condition: service_healthy
+      kafka:
         condition: service_healthy
     command: uvicorn trakr_api.main:app --host 0.0.0.0 --port 8000 --reload
 

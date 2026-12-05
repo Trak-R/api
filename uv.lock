@@ -15,6 +15,7 @@ members = [
     "trakr-documents",
     "trakr-identity",
     "trakr-persistence-worker",
+    "trakr-streaming",
     "trakr-weather",
 ]
 
@@ -2726,6 +2727,7 @@ dependencies = [
     { name = "trakr-core" },
     { name = "trakr-documents" },
     { name = "trakr-identity" },
+    { name = "trakr-streaming" },
     { name = "uvicorn" },
 ]
 
@@ -2739,6 +2741,7 @@ requires-dist = [
     { name = "trakr-core", editable = "src/packages/core" },
     { name = "trakr-documents", editable = "src/packages/documents" },
     { name = "trakr-identity", editable = "src/packages/identity" },
+    { name = "trakr-streaming", editable = "src/packages/streaming" },
     { name = "uvicorn", specifier = ">=0.40.0,<0.41.0" },
 ]
 
@@ -2816,6 +2819,7 @@ dependencies = [
     { name = "faststream", extra = ["cli", "kafka"] },
     { name = "trakr-aircraft-telemetry" },
     { name = "trakr-core" },
+    { name = "trakr-streaming" },
 ]
 
 [package.metadata]
@@ -2823,6 +2827,22 @@ requires-dist = [
     { name = "aiokafka", extras = ["snappy"], specifier = ">=0.14.0" },
     { name = "faststream", extras = ["cli", "kafka"], specifier = ">=0.7.8" },
     { name = "trakr-aircraft-telemetry", editable = "src/packages/aircraft_telemetry" },
+    { name = "trakr-core", editable = "src/packages/core" },
+    { name = "trakr-streaming", editable = "src/packages/streaming" },
+]
+
+[[package]]
+name = "trakr-streaming"
+version = "0.1.0"
+source = { editable = "src/packages/streaming" }
+dependencies = [
+    { name = "faststream", extra = ["kafka"] },
+    { name = "trakr-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "faststream", extras = ["kafka"], specifier = ">=0.7.8" },
     { name = "trakr-core", editable = "src/packages/core" },
 ]
 
