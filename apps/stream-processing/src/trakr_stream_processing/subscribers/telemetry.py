@@ -1,7 +1,6 @@
 from faststream import Depends
 
 from aircraft.services.aircraft import AircraftService
-from aircraft.services.aircraft_state import AircraftStateService
 from aircraft_telemetry.models import AircraftTelemetry
 from aircraft_telemetry.services import AircraftTelemetryService
 from streaming.configuration import Topic, broker
