@@ -1,6 +1,5 @@
 """Aircraft telemetry service."""
 
-
 from aircraft_telemetry.models.aircraft_telemetry import AircraftTelemetry
 from aircraft_telemetry.repository.aircraft_telemetry import AircraftTelemetryRepository
 from trakr_core.services.base import BaseService

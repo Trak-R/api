@@ -1,4 +1,5 @@
 """Aircraft service."""
+
 import datetime
 from typing import Any
 
@@ -59,16 +60,10 @@ class AircraftService(BaseService[Aircraft]):
 
     async def push_state_snapshot(self, telemetry: AircraftTelemetry) -> AircraftState:
         aircraft_find = await self.query_raw(
-            Querymate(
-                filter={"address": telemetry.address}
-            )
+            Querymate(filter={"address": telemetry.address})
         )
         if not aircraft_find or len(aircraft_find) == 0:
-            aircraft = await self.create(
-                Aircraft(
-                    address=telemetry.address
-                )
-            )
+            aircraft = await self.create(Aircraft(address=telemetry.address))
         else:
             aircraft = aircraft_find[0]
 
@@ -76,7 +71,7 @@ class AircraftService(BaseService[Aircraft]):
             Querymate(
                 filter={"aircraft_id": aircraft.id},
                 sort=["-position_updated_at"],
-                limit=1
+                limit=1,
             )
         )
         updates = _snapshot_updates(telemetry)

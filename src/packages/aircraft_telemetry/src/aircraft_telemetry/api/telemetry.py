@@ -1,4 +1,5 @@
 """Aircraft telemetry API routes."""
+
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, status, Query

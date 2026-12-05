@@ -19,7 +19,9 @@ class NotFoundError(ServiceException):
     def __init__(self, resource: str, identifier: str | int | None = None):
         super().__init__(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"{resource} with ID {identifier} not found" if identifier else f"{resource} not found",
+            detail=f"{resource} with ID {identifier} not found"
+            if identifier
+            else f"{resource} not found",
         )
 
 
