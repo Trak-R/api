@@ -12,7 +12,7 @@ from trakr_api.api.positions import router as positions_router
 from identity.api.auth import router as auth_router
 from streaming.configuration import broker
 from trakr_core.config import get_settings
-from trakr_core.database import close_db, init_db
+from trakr_core.database import close_db
 from documents.api import router as documents_router
 from aircraft.api import router as aircraft_router
 from aircraft_telemetry.api import router as aircraft_telemetry_router
@@ -42,7 +42,6 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan events."""
-    await init_db()
     try:
         await broker.start()
         try:
