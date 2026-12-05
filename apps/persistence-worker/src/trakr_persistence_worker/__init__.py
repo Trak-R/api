@@ -1,1 +1,0 @@
-"""Persistence worker for Trakr."""

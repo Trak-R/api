@@ -1,7 +1,7 @@
 [project]
-name = "trakr-persistence-worker"
+name = "trakr-stream-processing"
 version = "0.1.0"
-description = "Trakr persistence worker"
+description = "Trakr stream processing"
 requires-python = ">=3.12"
 dependencies = [
     "aiokafka[snappy]>=0.14.0",
@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [project.scripts]
-trakr-persistence-worker = "trakr_persistence_worker.main:main"
+trakr-stream-processing = "trakr_stream_processing.main:main"
 
 [tool.uv.sources]
 trakr-core = { workspace = true }

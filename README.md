@@ -10,7 +10,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
 ├── uv.lock
 ├── apps/
 │   ├── api/                    # FastAPI application (trakr-api)
-│   └── persistence-worker/     # FastStream Kafka worker
+│   └── stream-processing/      # FastStream Kafka worker
 └── src/
     └── packages/
         ├── core/               # src/trakr_core
@@ -24,7 +24,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
         └── anomalies/          # src/anomalies
 ```
 
-`core` holds shared code: configuration, database, logging, Celery, security helpers, and base models, repositories, schemas, and services. `streaming` holds the shared Kafka broker and topic names used by the API and the persistence worker. Each domain package uses a src layout (`src/packages/aircraft/src/aircraft`) with `api`, `models`, `repository`, `schemas`, `services`, `tasks`, and `tests`. `trakr-api` depends on the domain packages and mounts their routers.
+`core` holds shared code: configuration, database, logging, Celery, security helpers, and base models, repositories, schemas, and services. `streaming` holds the shared Kafka broker and topic names used by the API and stream processing. Each domain package uses a src layout (`src/packages/aircraft/src/aircraft`) with `api`, `models`, `repository`, `schemas`, `services`, `tasks`, and `tests`. `trakr-api` depends on the domain packages and mounts their routers.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ Monorepo for the Trakr API, background workers, and the shared domain library. D
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - PostgreSQL >= 12
 - Redis >= 7 (Celery broker)
-- Kafka (API live positions and the persistence worker). `docker compose up -d` starts a single broker.
+- Kafka (API live positions and stream processing). `docker compose up -d` starts a single broker.
 
 ## Setup
 
@@ -87,11 +87,11 @@ uv run celery -A trakr_api.celery worker --loglevel=info
 uv run celery -A trakr_api.celery beat --loglevel=info
 ```
 
-Persistence worker (FastStream). Compose must be up so Kafka is reachable. The worker consumes `adsb.basestation` and publishes `aircraft.positions.live`.
+Stream processing (FastStream). Compose must be up so Kafka is reachable. It consumes `adsb.basestation` and publishes `aircraft.positions.live`.
 
 ```bash
-uv run trakr-persistence-worker
-uv run faststream run trakr_persistence_worker.app:app --reload
+uv run trakr-stream-processing
+uv run faststream run trakr_stream_processing.app:app --reload
 ```
 
 ### Docker Compose
@@ -102,7 +102,7 @@ Build context is the repository root so the image can install `trakr-core` with 
 docker compose up -d
 ```
 
-Postgres, Redis, and MinIO data volumes are unchanged from the previous Compose file. Compose also starts Kafka for the persistence worker.
+Postgres, Redis, and MinIO data volumes are unchanged from the previous Compose file. Compose also starts Kafka for stream processing.
 
 ## Development
 

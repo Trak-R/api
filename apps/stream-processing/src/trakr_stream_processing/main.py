@@ -1,10 +1,10 @@
-"""Entrypoint for the persistence worker."""
+"""Entrypoint for stream processing."""
 
 import asyncio
 
 from trakr_core.logging import setup_logging
 
-from trakr_persistence_worker.app import app
+from trakr_stream_processing.app import app
 
 
 def main() -> None:

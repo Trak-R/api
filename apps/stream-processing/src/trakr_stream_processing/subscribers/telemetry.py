@@ -4,7 +4,7 @@ from aircraft_telemetry.models import AircraftTelemetry
 from aircraft_telemetry.schemas import AircraftPosition
 from aircraft_telemetry.services import AircraftTelemetryService
 from streaming.configuration import Topic, broker
-from trakr_persistence_worker.consumer import CONSUMER_GROUP_ID
+from trakr_stream_processing.consumer import CONSUMER_GROUP_ID
 
 
 def get_telemetry_service() -> AircraftTelemetryService:

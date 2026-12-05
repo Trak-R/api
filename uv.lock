@@ -13,7 +13,7 @@ members = [
     "trakr-core",
     "trakr-documents",
     "trakr-identity",
-    "trakr-persistence-worker",
+    "trakr-stream-processing",
     "trakr-streaming",
     "trakr-weather",
 ]
@@ -2799,9 +2799,9 @@ dependencies = [
 requires-dist = [{ name = "trakr-core", editable = "src/packages/core" }]
 
 [[package]]
-name = "trakr-persistence-worker"
+name = "trakr-stream-processing"
 version = "0.1.0"
-source = { editable = "apps/persistence-worker" }
+source = { editable = "apps/stream-processing" }
 dependencies = [
     { name = "aiokafka", extra = ["snappy"] },
     { name = "faststream", extra = ["cli", "kafka"] },
